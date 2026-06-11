@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 360° Media Buying OS</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:          #0d0f14;
+      --surface:     #141720;
+      --surface2:    #1b1f2e;
+      --surface3:    #222741;
+      --border:      #2a2f45;
+      --accent:      #4f6ef7;
+      --accent-dim:  #2e3f8a;
+      --accent-glow: rgba(79,110,247,0.18);
+      --green:       #22c55e;
+      --yellow:      #eab308;
+      --red:         #ef4444;
+      --gray:        #64748b;
+      --text:        #e2e8f0;
+      --text-dim:    #94a3b8;
+      --text-muted:  #4a5568;
+      --font-body:   'IBM Plex Sans Arabic', sans-serif;
+      --font-mono:   'IBM Plex Mono', monospace;
+      --radius:      10px;
+      --radius-lg:   16px;
+      --sidebar-w:   260px;
+      --transition:  0.2s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.7;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ─── SIDEBAR ─────────────────────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; right: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 100;
+      padding: 28px 0 20px;
+    }
+
+    .sidebar-logo {
+      padding: 0 22px 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .sidebar-logo .logo-badge {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+      display: block;
+      line-height: 1.2;
+    }
+    .sidebar-logo .logo-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .sidebar-section-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 12px 22px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 22px;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      border-right: 3px solid transparent;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .nav-item:hover { background: var(--surface2); color: var(--text); }
+    .nav-item.active {
+      background: var(--accent-glow);
+      color: var(--accent);
+      border-right-color: var(--accent);
+    }
+    .nav-item .nav-icon { font-size: 16px; flex-shrink: 0; }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 16px 22px 0;
+      border-top: 1px solid var(--border);
+    }
+    .sidebar-footer p { font-size: 11px; color: var(--text-muted); line-height: 1.6; }
+
+    /* ─── MAIN CONTENT ───────────────────────────────── */
+    #main {
+      margin-right: var(--sidebar-w);
+      flex: 1;
+      padding: 48px 52px;
+      max-width: 1100px;
+    }
+
+    /* ─── HERO ───────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--surface2) 0%, var(--surface3) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px 44px;
+      margin-bottom: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: -60px;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p { color: var(--text-dim); font-size: 15px; max-width: 580px; }
+    .hero-meta {
+      display: flex;
+      gap: 28px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    .hero-meta-item { font-size: 13px; color: var(--text-dim); }
+    .hero-meta-item strong { color: var(--text); }
+
+    /* ─── CALLOUT ────────────────────────────────────── */
+    .callout {
+      display: flex;
+      gap: 14px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 28px;
+    }
+    .callout.info { border-right: 4px solid var(--accent); }
+    .callout.warn { border-right: 4px solid var(--yellow); }
+    .callout.danger { border-right: 4px solid var(--red); }
+    .callout.success { border-right: 4px solid var(--green); }
+    .callout-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+    .callout-body { font-size: 14px; color: var(--text-dim); line-height: 1.7; }
+    .callout-body strong { color: var(--text); }
+
+    /* ─── SECTION HEADER ─────────────────────────────── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-icon {
+      width: 44px; height: 44px;
+      background: var(--accent-glow);
+      border: 1px solid var(--accent-dim);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .section-header h2 { font-size: 22px; font-weight: 700; color: #fff; }
+    .section-header p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+    /* ─── PAGE SECTION ───────────────────────────────── */
+    .page-section {
+      margin-bottom: 72px;
+      scroll-margin-top: 32px;
+    }
+
+    /* ─── SUB SECTION ────────────────────────────────── */
+    .sub-section { margin-bottom: 40px; }
+    .sub-section h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sub-section h3::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ─── FORM FIELDS ────────────────────────────────── */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .form-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 14px;
+      outline: none;
+      transition: border-color var(--transition);
+      direction: rtl;
+    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .form-field textarea { resize: vertical; min-height: 80px; }
+    .form-field select option { background: var(--surface2); }
+
+    /* ─── TABLE ──────────────────────────────────────── */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    thead tr { background: var(--surface2); }
+    thead th {
+      padding: 12px 16px;
+      text-align: right;
+      font-weight: 600;
+      color: var(--text-dim);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border);
+    }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background var(--transition); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--surface2); }
+    tbody td {
+      padding: 11px 16px;
+      color: var(--text-dim);
+      vertical-align: middle;
+    }
+    tbody td input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 13px;
+      width: 100%;
+      min-width: 100px;
+      direction: rtl;
+    }
+    tbody td input:focus {
+      background: var(--surface3);
+      border-radius: 4px;
+      padding: 2px 6px;
+    }
+    .add-row-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-family: var(--font-body);
+      font-size: 13px;
+      cursor: pointer;
+      transition: color var(--transition);
+    }
+    .add-row-btn:hover { color: #fff; }
+
+    /* ─── TAGS / BADGES ──────────────────────────────── */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tag-blue   { background: rgba(79,110,247,.15); color: #818cf8; }
+    .tag-green  { background: rgba(34,197,94,.15);  color: #4ade80; }
+    .tag-yellow { background: rgba(234,179,8,.15);  color: #facc15; }
+    .tag-red    { background: rgba(239,68,68,.15);  color: #f87171; }
+    .tag-gray   { background: rgba(100,116,139,.15);color: #94a3b8; }
+
+    /* ─── BOARD ──────────────────────────────────────── */
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 900px) { .board { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 560px) { .board { grid-template-columns: 1fr; } }
+
+    .board-col { display: flex; flex-direction: column; gap: 12px; }
+    .board-col-header {
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+    .col-todo    { background: rgba(239,68,68,.12);  color: #f87171; }
+    .col-doing   { background: rgba(234,179,8,.12);  color: #facc15; }
+    .col-done    { background: rgba(34,197,94,.12);  color: #4ade80; }
+    .col-na      { background: rgba(100,116,139,.12);color: #94a3b8; }
+
+    .board-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      cursor: grab;
+      transition: box-shadow var(--transition), border-color var(--transition);
+    }
+    .board-card:hover { border-color: var(--accent-dim); box-shadow: 0 4px 20px rgba(0,0,0,.3); }
+    .board-card h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+    .board-card .card-checks { list-style: none; }
+    .board-card .card-checks li {
+      font-size: 12px;
+      color: var(--text-dim);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 3px 0;
+    }
+    .board-card .card-checks li input[type="checkbox"] { margin-top: 3px; flex-shrink: 0; accent-color: var(--accent); }
+    .card-status-selector {
+      width: 100%;
+      background: var(--surface3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      color: var(--text-dim);
+      font-size: 12px;
+      font-family: var(--font-body);
+      margin-top: 10px;
+      outline: none;
+      direction: rtl;
+    }
+
+    /* ─── TOGGLE ─────────────────────────────────────── */
+    .toggle-block { margin-bottom: 12px; }
+    .toggle-trigger {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 18px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      width: 100%;
+      text-align: right;
+      transition: background var(--transition);
+    }
+    .toggle-trigger:hover { background: var(--surface3); }
+    .toggle-arrow {
+      margin-right: auto;
+      font-size: 11px;
+      color: var(--text-muted);
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+    .toggle-trigger.open .toggle-arrow { transform: rotate(90deg); }
+    .toggle-content {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 var(--radius) var(--radius);
+      padding: 18px 22px;
+    }
+    .toggle-content.open { display: block; }
+
+    /* ─── PULSE REPORT CARD ──────────────────────────── */
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .report-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .report-card:hover { border-color: var(--accent-dim); box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+    .report-card-week {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+    .report-card h3 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 14px; }
+    .report-card textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text-dim);
+      font-family: var(--font-body);
+      font-size: 13px;
+      resize: vertical;
+      min-height: 70px;
+      margin-bottom: 10px;
+      direction: rtl;
+      outline: none;
+    }
+    .report-card textarea:focus { border-color: var(--accent); }
+    .report-card label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .add-report-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px;
+      background: none;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .add-report-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ─── SHARING GUIDE ──────────────────────────────── */
+    .steps-list { list-style: none; counter-reset: steps; }
+    .steps-list li {
+      counter-increment: steps;
+      display: flex;
+      gap: 16px;
+      margin-bottom: 14px;
+      align-items: flex-start;
+    }
+    .steps-list li::before {
+      content: counter(steps);
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      background: var(--accent-glow);
+      border: 1px solid var(--accent-dim);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .steps-list li p { font-size: 14px; color: var(--text-dim); padding-top: 3px; }
+    .steps-list li p strong { color: var(--text); }
+
+    /* ─── VISIBILITY TABLE ───────────────────────────── */
+    .visibility-yes { color: var(--green); font-weight: 600; }
+    .visibility-no  { color: var(--red);   font-weight: 600; }
+
+    /* ─── SAVE BUTTON ────────────────────────────────── */
+    .btn-save {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity var(--transition);
+    }
+    .btn-save:hover { opacity: 0.85; }
+    .btn-secondary {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+    }
+    .btn-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+
+    /* ─── DIVIDER ─────────────────────────────────────── */
+    hr { border: none; border-top: 1px solid var(--border); margin: 36px 0; }
+
+    /* ─── SCROLLBAR ──────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gray); }
+
+    /* ─── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 768px) {
+      #sidebar { display: none; }
+      #main { margin-right: 0; padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     SIDEBAR
+═════════════════════════════════════════════ -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-badge">360° OS</span>
+    <span class="logo-sub">Media Buying Framework</span>
+  </div>
+
+  <span class="sidebar-section-label">Core Sections</span>
+
+  <a class="nav-item active" href="#s1" onclick="setActive(this)">
+    <span class="nav-icon">📌</span> Brand DNA & Onboarding
+  </a>
+  <a class="nav-item" href="#s2" onclick="setActive(this)">
+    <span class="nav-icon">🚦</span> Health-Check Audit
+  </a>
+  <a class="nav-item" href="#s3" onclick="setActive(this)">
+    <span class="nav-icon">🗺️</span> Media Plan & Creatives
+  </a>
+  <a class="nav-item" href="#s4" onclick="setActive(this)">
+    <span class="nav-icon">📈</span> Pulse Reports
+  </a>
+
+  <span class="sidebar-section-label" style="margin-top:8px;">Tools</span>
+
+  <a class="nav-item" href="#sharing" onclick="setActive(this)">
+    <span class="nav-icon">🔗</span> Client Sharing Guide
+  </a>
+
+  <div class="sidebar-footer">
+    <p>The 360° Media Buying OS<br>Built for the KSA & GCC Market<br>© 2026</p>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════════
+     MAIN
+═════════════════════════════════════════════ -->
+<main id="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-eyebrow">Personal Framework · KSA & GCC Market</p>
+    <h1>The <span>360°</span> Media Buying OS</h1>
+    <p>Shift from execution-focused Media Buyer → high-level Marketing Strategist. Handles E-commerce (Salla/Zid) and Lead Generation clients across new and existing accounts.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><strong>آخر تحديث:</strong> <span id="last-updated">—</span></div>
+      <div class="hero-meta-item"><strong>المسوق:</strong> [اسمك هنا]</div>
+      <div class="hero-meta-item"><strong>السوق:</strong> المملكة العربية السعودية · دول الخليج</div>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <span class="callout-icon">💡</span>
+    <div class="callout-body">
+      <strong>كيف تستخدم الـ OS:</strong> ابدأ كل عميل جديد بـ Section 1 — Brand DNA ← شغّل الـ Health-Check قبل أي ميزانية ← املأ الـ Media Plan قبل الإطلاق ← حدّث Pulse Reports كل أسبوع.
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 1 — BRAND DNA
+  ═══════════════════════════════════════════ -->
+  <section class="page-section" id="s1">
+    <div class="section-header">
+      <div class="section-icon">📌</div>
+      <div>
+        <h2>Brand DNA & Onboarding Hub</h2>
+        <p>كل اللي محتاج تعرفه عن العميل قبل ما تصرف ريال واحد</p>
+      </div>
+    </div>
+
+    <!-- Brief -->
+    <div class="sub-section">
+      <h3>📄 Brief & Discovery</h3>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>اسم البراند</label>
+          <input type="text" placeholder="مثال: متجر النور" />
+        </div>
+        <div class="form-field">
+          <label>القطاع / النيش</label>
+          <input type="text" placeholder="أزياء / إلكترونيات / خدمات..." />
+        </div>
+        <div class="form-field">
+          <label>المنصة</label>
+          <select>
+            <option>Salla سلة</option>
+            <option>Zid زد</option>
+            <option>WooCommerce</option>
+            <option>Custom مخصص</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>نوع الأعمال</label>
+          <select>
+            <option>E-commerce تجارة إلكترونية</option>
+            <option>Lead Generation توليد عملاء</option>
+            <option>Hybrid مختلط</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>الميزانية الشهرية (SAR)</label>
+          <input type="number" placeholder="مثال: 15000" />
+        </div>
+        <div class="form-field">
+          <label>نوع الحساب</label>
+          <select>
+            <option>🆕 حساب جديد New Account</option>
+            <option>🔄 حساب قائم Existing Account</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>تاريخ البداية</label>
+          <input type="date" />
+        </div>
+        <div class="form-field">
+          <label>KPI الأساسي</label>
+          <select>
+            <option>ROAS مستهدف</option>
+            <option>CPA مستهدف</option>
+            <option>CPL مستهدف</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Personas -->
+      <div class="toggle-block">
+        <button class="toggle-trigger" onclick="toggleBlock(this)">
+          🎯 Persona #1 — الشريحة الأساسية
+          <span class="toggle-arrow">▶</span>
+        </button>
+        <div class="toggle-content">
+          <div class="form-grid">
+            <div class="form-field"><label>اسم البيرسونا</label><input placeholder="مثال: صاحب المنزل الشاب" /></div>
+            <div class="form-field"><label>الفئة العمرية</label><input placeholder="25-35" /></div>
+            <div class="form-field"><label>الجنس</label><select><option>ذكر</option><option>أنثى</option><option>الاثنان</option></select></div>
+            <div class="form-field"><label>المدينة / المنطقة</label><input placeholder="الرياض / جدة / المنطقة الشرقية..." /></div>
+            <div class="form-field"><label>مستوى الدخل</label><select><option>منخفض</option><option>متوسط</option><option>مرتفع</option><option>فاخر</option></select></div>
+            <div class="form-field"><label>المنصات المفضلة</label><input placeholder="انستقرام، سناب، تيك توك..." /></div>
+          </div>
+          <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+            <div class="form-field"><label>نقاط الألم Pain Points</label><textarea placeholder="الألم الأساسي اللي بيدفعه للشراء..."></textarea></div>
+            <div class="form-field"><label>كلمات محفزة Trigger Words</label><textarea placeholder="كلمات تشتغل معه في الإعلانات..."></textarea></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toggle-block">
+        <button class="toggle-trigger" onclick="toggleBlock(this)">
+          🎯 Persona #2 — الشريحة الثانوية
+          <span class="toggle-arrow">▶</span>
+        </button>
+        <div class="toggle-content">
+          <div class="form-grid">
+            <div class="form-field"><label>اسم البيرسونا</label><input /></div>
+            <div class="form-field"><label>الفئة العمرية</label><input /></div>
+            <div class="form-field"><label>الجنس</label><select><option>ذكر</option><option>أنثى</option><option>الاثنان</option></select></div>
+            <div class="form-field"><label>المدينة / المنطقة</label><input /></div>
+            <div class="form-field"><label>مستوى الدخل</label><select><option>منخفض</option><option>متوسط</option><option>مرتفع</option><option>فاخر</option></select></div>
+            <div class="form-field"><label>المنصات المفضلة</label><input /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Passwords -->
+    <div class="sub-section">
+      <h3>🔐 Credentials & Passwords Safe</h3>
+      <div class="callout danger">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-body"><strong>للاستخدام الداخلي فقط.</strong> لا تشارك هذا القسم مع العميل أبداً. راجع دليل المشاركة في الأسفل.</div>
+      </div>
+      <div class="table-wrapper">
+        <table id="creds-table">
+          <thead>
+            <tr>
+              <th>المنصة</th>
+              <th>رابط الدخول</th>
+              <th>اسم المستخدم</th>
+              <th>كلمة المرور</th>
+              <th>مستوى الوصول</th>
+              <th>ملاحظات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><input value="Meta Business Manager" /></td><td><input value="business.facebook.com" /></td><td><input /></td><td><input type="password" /></td><td><input value="Admin" /></td><td><input /></td></tr>
+            <tr><td><input value="Google Ads" /></td><td><input value="ads.google.com" /></td><td><input /></td><td><input type="password" /></td><td><input value="Admin" /></td><td><input /></td></tr>
+            <tr><td><input value="TikTok Ads" /></td><td><input value="ads.tiktok.com" /></td><td><input /></td><td><input type="password" /></td><td><input value="Admin" /></td><td><input /></td></tr>
+            <tr><td><input value="Snapchat Ads" /></td><td><input value="ads.snapchat.com" /></td><td><input /></td><td><input type="password" /></td><td><input value="Admin" /></td><td><input /></td></tr>
+            <tr><td><input value="Salla سلة" /></td><td><input value="merchant.salla.sa" /></td><td><input /></td><td><input type="password" /></td><td><input value="Owner" /></td><td><input /></td></tr>
+            <tr><td><input value="Zid زد" /></td><td><input value="web.zid.sa" /></td><td><input /></td><td><input type="password" /></td><td><input value="Owner" /></td><td><input /></td></tr>
+            <tr><td><input value="Google Analytics 4" /></td><td><input value="analytics.google.com" /></td><td><input /></td><td><input type="password" /></td><td><input value="Admin" /></td><td><input /></td></tr>
+            <tr><td><input value="Google Tag Manager" /></td><td><input value="tagmanager.google.com" /></td><td><input /></td><td><input type="password" /></td><td><input value="Admin" /></td><td><input /></td></tr>
+          </tbody>
+        </table>
+        <button class="add-row-btn" onclick="addRow('creds-table',6)">+ إضافة منصة جديدة</button>
+      </div>
+    </div>
+
+    <!-- Competitors -->
+    <div class="sub-section">
+      <h3>🔎 Competitors & Benchmark Matrix</h3>
+      <div class="table-wrapper">
+        <table id="comp-table">
+          <thead>
+            <tr>
+              <th>اسم المنافس</th>
+              <th>الموقع</th>
+              <th>Meta Ad Library</th>
+              <th>السعر التقريبي (SAR)</th>
+              <th>نقاط القوة USPs</th>
+              <th>نقاط الضعف</th>
+              <th>ملاحظات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><input placeholder="اسم المنافس" /></td><td><input placeholder="example.com" /></td><td><input placeholder="رابط مكتبة الإعلانات" /></td><td><input placeholder="SAR" /></td><td><input /></td><td><input /></td><td><input /></td></tr>
+            <tr><td><input /></td><td><input /></td><td><input /></td><td><input /></td><td><input /></td><td><input /></td><td><input /></td></tr>
+            <tr><td><input /></td><td><input /></td><td><input /></td><td><input /></td><td><input /></td><td><input /></td><td><input /></td></tr>
+          </tbody>
+        </table>
+        <button class="add-row-btn" onclick="addRow('comp-table',7)">+ إضافة منافس</button>
+      </div>
+      <div class="callout info">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">تحقق من Meta Ad Library أسبوعياً في المواسم الكبيرة (رمضان، الجمعة البيضاء، اليوم الوطني). إنفاق المنافسين المرتفع = توقع ارتفاع CPM → خطط لاحتياطي ميزانية مسبقاً.</div>
+      </div>
+    </div>
+  </section>
+
+  <hr />
+
+  <!-- ══════════════════════════════════════════
+       SECTION 2 — HEALTH CHECK
+  ═══════════════════════════════════════════ -->
+  <section class="page-section" id="s2">
+    <div class="section-header">
+      <div class="section-icon">🚦</div>
+      <div>
+        <h2>360° Health-Check & Audit Board</h2>
+        <p>شغّل هذا الأوديت على كل حساب جديد أو قائم قبل لمس الميزانية — بدون استثناء</p>
+      </div>
+    </div>
+
+    <div class="board">
+      <div class="board-col">
+        <div class="board-col-header col-todo">🔴 To Do / قيد التحقيق</div>
+      </div>
+      <div class="board-col">
+        <div class="board-col-header col-doing">🟡 In Progress / قيد الإصلاح</div>
+      </div>
+      <div class="board-col">
+        <div class="board-col-header col-done">🟢 Resolved / نشط</div>
+      </div>
+      <div class="board-col">
+        <div class="board-col-header col-na">⚪ Not Applicable</div>
+      </div>
+    </div>
+
+    <!-- Card 1: Tracking -->
+    <div class="toggle-block">
+      <button class="toggle-trigger" onclick="toggleBlock(this)">
+        📡 Card 1 — Tracking & Data Infrastructure
+        <span class="toggle-arrow">▶</span>
+      </button>
+      <div class="toggle-content">
+        <div style="margin-bottom:14px;">
+          <label style="font-size:12px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:8px;">حالة الكارت:</label>
+          <select class="card-status-selector" style="max-width:260px;">
+            <option>🔴 To Do / قيد التحقيق</option>
+            <option>🟡 In Progress / قيد الإصلاح</option>
+            <option>🟢 Resolved / نشط</option>
+            <option>⚪ Not Applicable</option>
+          </select>
+        </div>
+
+        <p style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px;">Pixel & Meta Events</p>
+        <ul class="board-card" style="list-style:none;margin-bottom:14px;">
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);">
+            <input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> Meta Pixel مثبّت ويعمل بشكل صحيح (استخدم Meta Pixel Helper)
+          </li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);">
+            <input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> Pixel متصل بـ Business Manager الصحيح
+          </li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);">
+            <input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> PageView ✓ — ViewContent ✓ — AddToCart ✓ — InitiateCheckout ✓ — Purchase ✓ (مع Value & Currency = SAR)
+          </li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);">
+            <input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> لا يوجد تكرار في إطلاق الـ Pixel (شائع على ثيمات Salla/Zid)
+          </li>
+        </ul>
+
+        <p style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px;">Conversions API (CAPI) — ضروري لـ iOS في السعودية</p>
+        <ul class="board-card" style="list-style:none;margin-bottom:14px;">
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);">
+            <input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> CAPI نشط (Server-Side Events)
+          </li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);">
+            <input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> CAPI متصل عبر: Salla Native / Zid Native / GTM / Dev مخصص
+          </li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);">
+            <input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> Event Match Quality (EMQ) ≥ 6.0/10
+          </li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);">
+            <input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> لا يوجد تكرار بين Pixel + CAPI (Deduplication key مضبوط)
+          </li>
+        </ul>
+
+        <p style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px;">Advanced Matching — مهم جداً لمستخدمي iOS في السعودية</p>
+        <ul class="board-card" style="list-style:none;margin-bottom:14px;">
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);">
+            <input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> Advanced Matching مفعّل في Pixel Settings
+          </li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);">
+            <input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> حقول الإيميل والهاتف والاسم تُعالج بشكل صحيح مع التشفير
+          </li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);">
+            <input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> صيغة الهاتف محققة للسعودية (+966)
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Card 2: CRO -->
+    <div class="toggle-block">
+      <button class="toggle-trigger" onclick="toggleBlock(this)">
+        🛒 Card 2 — Funnel & CRO Audit
+        <span class="toggle-arrow">▶</span>
+      </button>
+      <div class="toggle-content">
+        <select class="card-status-selector" style="max-width:260px;margin-bottom:16px;">
+          <option>🔴 To Do / قيد التحقيق</option>
+          <option>🟡 In Progress / قيد الإصلاح</option>
+          <option>🟢 Resolved / نشط</option>
+          <option>⚪ Not Applicable</option>
+        </select>
+
+        <p style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px;">Checkout Funnel — Salla / Zid</p>
+        <ul class="board-card" style="list-style:none;margin-bottom:14px;">
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);"><input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> رحلة الشراء الكاملة مُختبرة يدوياً (Add to Cart ← Checkout ← Order Confirmed)</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);"><input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> تجربة الموبايل مُختبرة على iPhone و Android (السعودية 85%+ موبايل)</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);"><input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> سرعة التحميل &lt;3 ثوانٍ على 4G (استخدم PageSpeed Insights)</li>
+        </ul>
+
+        <p style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px;">طرق الدفع — حاسمة للسوق السعودي</p>
+        <ul class="board-card" style="list-style:none;margin-bottom:14px;">
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);"><input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> Apple Pay مفعّل ويعمل ✅</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);"><input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> STC Pay مدمج ويعمل ✅</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);"><input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> Mada مفعّل ✅</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);"><input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> Tamara / Tabby (BNPL) — متاح؟ (محفّز تحويل كبير في السعودية)</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);"><input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> الدفع عند الاستلام COD — متاح؟ (مهم في مدن الدرجة الثانية)</li>
+        </ul>
+
+        <p style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px;">Lead Generation — فحوصات مخصصة</p>
+        <ul class="board-card" style="list-style:none;margin-bottom:14px;">
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);"><input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> طول النموذج ≤ 4 حقول للـ cold traffic</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);"><input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> الحقول للسعودية: الاسم، الهاتف (+966)، المدينة، سؤال تأهيلي واحد</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);"><input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> WhatsApp trigger نشط بعد إرسال النموذج مباشرةً (ضروري في السعودية)</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);"><input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> SLA للرد على العملاء محدد مع العميل (الهدف: &lt;5 دقائق)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Card 3: Security -->
+    <div class="toggle-block">
+      <button class="toggle-trigger" onclick="toggleBlock(this)">
+        🛡️ Card 3 — Ad Account Security & Compliance
+        <span class="toggle-arrow">▶</span>
+      </button>
+      <div class="toggle-content">
+        <select class="card-status-selector" style="max-width:260px;margin-bottom:16px;">
+          <option>🔴 To Do / قيد التحقيق</option>
+          <option>🟡 In Progress / قيد الإصلاح</option>
+          <option>🟢 Resolved / نشط</option>
+          <option>⚪ Not Applicable</option>
+        </select>
+
+        <ul class="board-card" style="list-style:none;margin-bottom:14px;">
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);"><input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> طريقة الدفع في حساب Meta صالحة ولا توجد رسوم فاشلة</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);"><input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> Business Manager مُتحقق منه (علامة خضراء) — حاسم للصناعات المنظمة في السعودية</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);"><input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> يوجد حساب إعلاني احتياطي جاهز</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);"><input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> التحقق بخطوتين (2FA) مفعّل على جميع حسابات المسؤولين</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);"><input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> Google Ads: الفوترة سليمة ولا توقف بسبب الدفع</li>
+          <li style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:13px;color:var(--text-dim);"><input type="checkbox" style="margin-top:3px;accent-color:var(--accent);" /> حساب MCC مرتبط للإشراف على مستوى الوكالة</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr />
+
+  <!-- ══════════════════════════════════════════
+       SECTION 3 — MEDIA PLAN & CREATIVES
+  ═══════════════════════════════════════════ -->
+  <section class="page-section" id="s3">
+    <div class="section-header">
+      <div class="section-icon">🗺️</div>
+      <div>
+        <h2>Media Plan & Creative Matrix</h2>
+        <p>كل ريال له هدف — كل إعلان له استراتيجية</p>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <h3>📊 Media Plan</h3>
+      <div class="callout info">
+        <span class="callout-icon">💰</span>
+        <div class="callout-body"><strong>توزيع الميزانية المقترح للسعودية:</strong> Meta 50-60% | Google Search 20-30% | TikTok/Snapchat 10-20%</div>
+      </div>
+      <div class="table-wrapper">
+        <table id="media-plan-table">
+          <thead>
+            <tr>
+              <th>المنصة</th>
+              <th>هدف الحملة</th>
+              <th>نوع الحملة</th>
+              <th>الميزانية (SAR/شهر)</th>
+              <th>الميزانية اليومية</th>
+              <th>CPA مستهدف</th>
+              <th>ROAS مستهدف</th>
+              <th>CPL مستهدف</th>
+              <th>ملاحظات استراتيجية</th>
+              <th>رابط Google Sheets</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><input value="Meta Ads" /></td><td><input value="Sales — Purchase" /></td><td><input value="ASC+ / ABO" /></td><td><input type="number" /></td><td><input type="number" /></td><td><input /></td><td><input /></td><td><input /></td><td><input value="Top-of-funnel + Retargeting" /></td><td><input placeholder="رابط الشيت" /></td></tr>
+            <tr><td><input value="Meta Ads" /></td><td><input value="Lead Generation" /></td><td><input value="Lead Ads / Landing Page" /></td><td><input type="number" /></td><td><input type="number" /></td><td><input /></td><td><input /></td><td><input /></td><td><input value="WhatsApp instant form" /></td><td><input /></td></tr>
+            <tr><td><input value="Google Ads" /></td><td><input value="Sales — Search" /></td><td><input value="Search Campaign" /></td><td><input type="number" /></td><td><input type="number" /></td><td><input /></td><td><input /></td><td><input /></td><td><input value="Brand + Competitor Keywords" /></td><td><input /></td></tr>
+            <tr><td><input value="Google Ads" /></td><td><input value="Sales — PMax" /></td><td><input value="Performance Max" /></td><td><input type="number" /></td><td><input type="number" /></td><td><input /></td><td><input /></td><td><input /></td><td><input value="Feed-based, Salla/Zid catalog sync" /></td><td><input /></td></tr>
+            <tr><td><input value="TikTok Ads" /></td><td><input value="Awareness + Sales" /></td><td><input value="VSA / TopView" /></td><td><input type="number" /></td><td><input type="number" /></td><td><input /></td><td><input /></td><td><input /></td><td><input value="UGC-first, trending audio" /></td><td><input /></td></tr>
+            <tr><td><input value="Snapchat Ads" /></td><td><input value="Sales — Purchase" /></td><td><input value="Single Image / Story" /></td><td><input type="number" /></td><td><input type="number" /></td><td><input /></td><td><input /></td><td><input /></td><td><input value="18-34 KSA, Story format" /></td><td><input /></td></tr>
+          </tbody>
+        </table>
+        <button class="add-row-btn" onclick="addRow('media-plan-table',10)">+ إضافة حملة</button>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <h3>🎨 Creative Matrix</h3>
+      <div class="callout info">
+        <span class="callout-icon">🧠</span>
+        <div class="callout-body"><strong>Framework الكتابة الإعلانية:</strong> Hook (3 ثواني) ← Solution ← Features ← Offer ← CTA</div>
+      </div>
+
+      <!-- Ad Angle Styles -->
+      <div style="margin-bottom:20px;">
+        <div class="toggle-block">
+          <button class="toggle-trigger" onclick="toggleBlock(this)">🆘 الفزعة Style — Fear/Urgency</button>
+          <div class="toggle-content">
+            <p style="font-size:13px;color:var(--text-dim);"><strong style="color:var(--text);">الأفضل لـ:</strong> التخفيضات السريعة، محدودية المخزون، العروض المنتهية<br><strong style="color:var(--text);">فورمولا الـ Hook:</strong> "بكره ما تلاقيها" / "آخر فرصة" / "الكمية محدودة"<br><strong style="color:var(--text);">الأفضل على:</strong> Meta Stories، Snapchat، TikTok</p>
+          </div>
+        </div>
+        <div class="toggle-block">
+          <button class="toggle-trigger" onclick="toggleBlock(this)">📈 Trend / Bandwagon Style</button>
+          <div class="toggle-content">
+            <p style="font-size:13px;color:var(--text-dim);"><strong style="color:var(--text);">الأفضل لـ:</strong> إطلاق منتجات جديدة، اللحظات الفيروسية، الحملات الموسمية<br><strong style="color:var(--text);">فورمولا الـ Hook:</strong> "كل الناس دحين تستخدم..." / "اللي كلهم يتكلمون عنه"<br><strong style="color:var(--text);">الأفضل على:</strong> TikTok، Instagram Reels</p>
+          </div>
+        </div>
+        <div class="toggle-block">
+          <button class="toggle-trigger" onclick="toggleBlock(this)">⭐ Social Proof / Reviews Style</button>
+          <div class="toggle-content">
+            <p style="font-size:13px;color:var(--text-dim);"><strong style="color:var(--text);">الأفضل لـ:</strong> Retargeting للجماهير الدافئة، التغلب على الاعتراضات<br><strong style="color:var(--text);">فورمولا الـ Hook:</strong> "١٠٠٠+ عميل جرّبوا..." / سكرين شوت آراء حقيقية<br><strong style="color:var(--text);">الأفضل على:</strong> Meta Retargeting، Google Display</p>
+          </div>
+        </div>
+        <div class="toggle-block">
+          <button class="toggle-trigger" onclick="toggleBlock(this)">✨ Quality / Aspirational Style</button>
+          <div class="toggle-content">
+            <p style="font-size:13px;color:var(--text-dim);"><strong style="color:var(--text);">الأفضل لـ:</strong> المنتجات الفاخرة، الشريحة المميزة، B2B<br><strong style="color:var(--text);">فورمولا الـ Hook:</strong> بصري أولاً، بدون نص لمدة 2 ثانية، ثم ظهور البراند<br><strong style="color:var(--text);">الأفضل على:</strong> Meta Feed، Instagram، Snapchat Premium</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="creative-table">
+          <thead>
+            <tr>
+              <th>اسم الإعلان</th>
+              <th>المنصة</th>
+              <th>البيرسونا</th>
+              <th>مرحلة الفانيل</th>
+              <th>نقطة الألم</th>
+              <th>أسلوب الزاوية</th>
+              <th>الـ Hook (3 ثواني)</th>
+              <th>نص الإعلان</th>
+              <th>العرض / CTA</th>
+              <th>رابط الأصل الإبداعي</th>
+              <th>Landing Page</th>
+              <th>الحالة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><input /></td><td><input value="Meta" /></td><td><input /></td><td><input value="TOF — Cold" /></td><td><input /></td><td><input value="الفزعة 🆘" /></td><td><input /></td><td><input /></td><td><input /></td><td><input /></td><td><input /></td><td><select style="background:transparent;border:none;color:var(--yellow);font-size:12px;font-weight:700;"><option value="testing">🧪 Testing</option><option value="scaled">📈 Scaled</option><option value="killed">⚰️ Killed</option><option value="iterating">🔄 Iterating</option></select></td></tr>
+            <tr><td><input /></td><td><input value="TikTok" /></td><td><input /></td><td><input value="TOF — Cold" /></td><td><input /></td><td><input value="Trend 📈" /></td><td><input /></td><td><input /></td><td><input /></td><td><input /></td><td><input /></td><td><select style="background:transparent;border:none;color:var(--yellow);font-size:12px;font-weight:700;"><option value="testing">🧪 Testing</option><option value="scaled">📈 Scaled</option><option value="killed">⚰️ Killed</option><option value="iterating">🔄 Iterating</option></select></td></tr>
+            <tr><td><input /></td><td><input value="Snapchat" /></td><td><input /></td><td><input value="MOF — Warm" /></td><td><input /></td><td><input value="Social Proof ⭐" /></td><td><input /></td><td><input /></td><td><input /></td><td><input /></td><td><input /></td><td><select style="background:transparent;border:none;color:var(--yellow);font-size:12px;font-weight:700;"><option value="testing">🧪 Testing</option><option value="scaled">📈 Scaled</option><option value="killed">⚰️ Killed</option><option value="iterating">🔄 Iterating</option></select></td></tr>
+          </tbody>
+        </table>
+        <button class="add-row-btn" onclick="addCreativeRow()">+ إضافة إعلان جديد</button>
+      </div>
+    </div>
+  </section>
+
+  <hr />
+
+  <!-- ══════════════════════════════════════════
+       SECTION 4 — PULSE REPORTS
+  ═══════════════════════════════════════════ -->
+  <section class="page-section" id="s4">
+    <div class="section-header">
+      <div class="section-icon">📈</div>
+      <div>
+        <h2>Weekly & Monthly Pulse Reports</h2>
+        <p>البيانات بدون insight مجرد ضجيج — هنا تتحول من media buyer لـ strategist</p>
+      </div>
+    </div>
+
+    <div class="report-grid" id="reports-grid">
+
+      <!-- Report Card Template -->
+      <div class="report-card">
+        <p class="report-card-week">الأسبوع الأول</p>
+        <h3>Week 1 — Jan 2026</h3>
+
+        <!-- Metrics snapshot -->
+        <div class="table-wrapper" style="margin-bottom:14px;">
+          <table style="font-size:12px;">
+            <thead>
+              <tr>
+                <th>Metric</th><th>هذا الأسبوع</th><th>الأسبوع الماضي</th><th>Target</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Spend (SAR)</td><td><input style="width:60px;background:transparent;border:none;color:var(--text);font-size:12px;" /></td><td><input style="width:60px;background:transparent;border:none;color:var(--text-dim);font-size:12px;" /></td><td>—</td></tr>
+              <tr><td>ROAS</td><td><input style="width:60px;background:transparent;border:none;color:var(--text);font-size:12px;" /></td><td><input style="width:60px;background:transparent;border:none;color:var(--text-dim);font-size:12px;" /></td><td><input style="width:40px;background:transparent;border:none;color:var(--green);font-size:12px;" /></td></tr>
+              <tr><td>CPA / CPL</td><td><input style="width:60px;background:transparent;border:none;color:var(--text);font-size:12px;" /></td><td><input style="width:60px;background:transparent;border:none;color:var(--text-dim);font-size:12px;" /></td><td><input style="width:40px;background:transparent;border:none;color:var(--green);font-size:12px;" /></td></tr>
+              <tr><td>CTR %</td><td><input style="width:60px;background:transparent;border:none;color:var(--text);font-size:12px;" /></td><td><input style="width:60px;background:transparent;border:none;color:var(--text-dim);font-size:12px;" /></td><td>≥1.5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <label>❓ ماذا حدث؟ (ملخص البيانات)</label>
+        <textarea placeholder="ملخص الأرقام والأداء — كن موضوعياً، الأرقام أولاً..."></textarea>
+
+        <label>🔍 لماذا حدث؟ (الـ Deep Insight)</label>
+        <textarea placeholder="لماذا نجح إعلان معين؟ لماذا ارتفع CPM؟ ما التأثير الخارجي؟..."></textarea>
+
+        <label>🚀 خطة الأسبوع القادم</label>
+        <textarea placeholder="SCALE: ... | KILL: ... | TEST: ... | BUDGET SHIFT: ..."></textarea>
+      </div>
+
+      <button class="add-report-btn" onclick="addReport()">
+        ＋ إضافة تقرير أسبوع جديد
+      </button>
+    </div>
+  </section>
+
+  <hr />
+
+  <!-- ══════════════════════════════════════════
+       SHARING GUIDE
+  ═══════════════════════════════════════════ -->
+  <section class="page-section" id="sharing">
+    <div class="section-header">
+      <div class="section-icon">🔗</div>
+      <div>
+        <h2>Client Portal — دليل المشاركة الآمنة</h2>
+        <p>كيف تشارك الـ OS مع العميل مع حماية المعلومات الحساسة</p>
+      </div>
+    </div>
+
+    <div class="callout danger">
+      <span class="callout-icon">🔒</span>
+      <div class="callout-body"><strong>قبل أي مشاركة:</strong> قسم Credentials & Passwords Safe يجب أن يكون مخفياً تماماً عن العميل. لا استثناءات.</div>
+    </div>
+
+    <div class="sub-section">
+      <h3>📋 خطوات المشاركة الآمنة (على GitHub Pages)</h3>
+      <ol class="steps-list">
+        <li><p><strong>حمّل الملف على GitHub:</strong> اذهب إلى github.com → New Repository → ارفع ملف الـ HTML → اسمّه <code style="background:var(--surface3);padding:2px 6px;border-radius:4px;font-family:var(--font-mono);font-size:12px;">index.html</code></p></li>
+        <li><p><strong>فعّل GitHub Pages:</strong> Settings → Pages → Source: Deploy from branch → اختر main → Save. هيطلع لك رابط مجاني.</p></li>
+        <li><p><strong>احذف قسم الباسوردات قبل الرفع:</strong> افتح ملف HTML في أي محرر نصوص → ابحث عن <code style="background:var(--surface3);padding:2px 6px;border-radius:4px;font-family:var(--font-mono);font-size:12px;"><!-- PASSWORDS SECTION --></code> → احذف القسم كاملاً → احفظ نسخة منفصلة للعميل.</p></li>
+        <li><p><strong>شارك الرابط بـ Read-Only:</strong> الـ GitHub Pages pages هي للعرض فقط — العميل يشوف ولا يقدر يعدّل.</p></li>
+        <li><p><strong>مراجعة شهرية للوصول:</strong> راجع من يملك الرابط كل شهر. لو الحملة انتهت — احذف الـ repository أو غيّره لـ Private.</p></li>
+      </ol>
+    </div>
+
+    <div class="sub-section">
+      <h3>👁️ ماذا يرى العميل مقابل ما يبقى خاصاً</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>القسم</th><th>العميل يرى؟</th><th>ملاحظات</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Brief & Discovery</td><td><span class="visibility-yes">✅ نعم</span></td><td style="color:var(--text-dim);">يُظهر فهمك العميق للبراند</td></tr>
+            <tr><td>🔐 Credentials & Passwords Safe</td><td><span class="visibility-no">❌ لا — احذفه</span></td><td style="color:var(--text-dim);">داخلي فقط، لا تشاركه أبداً</td></tr>
+            <tr><td>Competitors Matrix</td><td><span class="visibility-yes">✅ نعم</span></td><td style="color:var(--text-dim);">يُثبت بحثك الاستراتيجي</td></tr>
+            <tr><td>Health-Check Audit</td><td><span class="visibility-yes">✅ نعم</span></td><td style="color:var(--text-dim);">يُظهر إدارة استباقية للحساب</td></tr>
+            <tr><td>Media Plan</td><td><span class="visibility-yes">✅ نعم</span></td><td style="color:var(--text-dim);">الشفافية في الميزانية تبني الثقة</td></tr>
+            <tr><td>Creative Matrix</td><td><span class="visibility-yes">✅ نعم (جزئياً)</span></td><td style="color:var(--text-dim);">احذف عمود الملاحظات الداخلية</td></tr>
+            <tr><td>Pulse Reports</td><td><span class="visibility-yes">✅ نعم</span></td><td style="color:var(--text-dim);">أقوى أداة لبناء الثقة مع العميل</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout success">
+      <span class="callout-icon">🏁</span>
+      <div class="callout-body">
+        <strong>أنت جاهز.</strong> الـ OS ده هو ميزتك التنافسية.<br>
+        <em>Media buyer بيبعت سكرين شوتات. Strategist بيبعت نظام.</em>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ════════════════════════════════════════════
+     SCRIPTS
+═════════════════════════════════════════════ -->
+<script>
+  // Update last updated date
+  document.getElementById('last-updated').textContent = new Date().toLocaleDateString('ar-SA', {
+    year: 'numeric', month: 'long', day: 'numeric'
+  });
+
+  // Toggle blocks
+  function toggleBlock(btn) {
+    btn.classList.toggle('open');
+    const content = btn.nextElementSibling;
+    content.classList.toggle('open');
+  }
+
+  // Sidebar active state
+  function setActive(el) {
+    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Add row to any table
+  function addRow(tableId, colCount) {
+    const tbody = document.querySelector(`#${tableId} tbody`);
+    const tr = document.createElement('tr');
+    for (let i = 0; i < colCount; i++) {
+      const td = document.createElement('td');
+      const input = document.createElement('input');
+      tr.appendChild(td);
+      td.appendChild(input);
+    }
+    tbody.appendChild(tr);
+  }
+
+  // Add creative row (with status dropdown)
+  function addCreativeRow() {
+    const tbody = document.querySelector('#creative-table tbody');
+    const tr = document.createElement('tr');
+    const cols = 11;
+    for (let i = 0; i < cols; i++) {
+      const td = document.createElement('td');
+      const input = document.createElement('input');
+      tr.appendChild(td);
+      td.appendChild(input);
+    }
+    const statusTd = document.createElement('td');
+    statusTd.innerHTML = `<select style="background:transparent;border:none;color:var(--yellow);font-size:12px;font-weight:700;">
+      <option>🧪 Testing</option>
+      <option>📈 Scaled</option>
+      <option>⚰️ Killed</option>
+      <option>🔄 Iterating</option>
+    </select>`;
+    tr.appendChild(statusTd);
+    tbody.appendChild(tr);
+  }
+
+  // Add pulse report card
+  let reportCount = 2;
+  function addReport() {
+    const grid = document.getElementById('reports-grid');
+    const addBtn = grid.querySelector('.add-report-btn');
+    const card = document.createElement('div');
+    card.className = 'report-card';
+    card.innerHTML = `
+      <p class="report-card-week">الأسبوع ${reportCount}</p>
+      <h3>Week ${reportCount} — <input style="background:transparent;border:none;color:#fff;font-size:16px;font-weight:700;width:120px;" placeholder="Jan 2026" /></h3>
+      <div class="table-wrapper" style="margin-bottom:14px;">
+        <table style="font-size:12px;">
+          <thead><tr><th>Metric</th><th>هذا الأسبوع</th><th>الأسبوع الماضي</th><th>Target</th></tr></thead>
+          <tbody>
+            <tr><td>Spend (SAR)</td><td><input style="width:60px;background:transparent;border:none;color:var(--text);font-size:12px;" /></td><td><input style="width:60px;background:transparent;border:none;color:var(--text-dim);font-size:12px;" /></td><td>—</td></tr>
+            <tr><td>ROAS</td><td><input style="width:60px;background:transparent;border:none;color:var(--text);font-size:12px;" /></td><td><input style="width:60px;background:transparent;border:none;color:var(--text-dim);font-size:12px;" /></td><td><input style="width:40px;background:transparent;border:none;color:var(--green);font-size:12px;" /></td></tr>
+            <tr><td>CPA / CPL</td><td><input style="width:60px;background:transparent;border:none;color:var(--text);font-size:12px;" /></td><td><input style="width:60px;background:transparent;border:none;color:var(--text-dim);font-size:12px;" /></td><td><input style="width:40px;background:transparent;border:none;color:var(--green);font-size:12px;" /></td></tr>
+            <tr><td>CTR %</td><td><input style="width:60px;background:transparent;border:none;color:var(--text);font-size:12px;" /></td><td><input style="width:60px;background:transparent;border:none;color:var(--text-dim);font-size:12px;" /></td><td>≥1.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <label>❓ ماذا حدث؟</label>
+      <textarea placeholder="ملخص البيانات..."></textarea>
+      <label>🔍 لماذا حدث؟</label>
+      <textarea placeholder="الـ Deep Insight..."></textarea>
+      <label>🚀 خطة الأسبوع القادم</label>
+      <textarea placeholder="SCALE / KILL / TEST / BUDGET SHIFT..."></textarea>
+    `;
+    grid.insertBefore(card, addBtn);
+    reportCount++;
+  }
+
+  // Highlight active section on scroll
+  const sections = document.querySelectorAll('.page-section');
+  const navItems = document.querySelectorAll('.nav-item');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navItems.forEach(n => {
+      n.classList.remove('active');
+      if (n.getAttribute('href') === '#' + current) n.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
